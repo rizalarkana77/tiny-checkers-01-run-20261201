@@ -116,8 +116,7 @@ def pick(pos,legal):
   if not cand:return legal[0]
   ms=cand
  if len(ms)==1:return''.join(NM[x]for x in ms[0])
- global N;N=0
- if len(TT)>99999:TT.clear()
+ global N;N=0;TT.clear()
  bm=ms[0]
  try:
   for depth in range(1,65):
