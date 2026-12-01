@@ -63,7 +63,7 @@ def ev(b):
   elif p=='w':mat-=100;pst-=PV[31-i]
   else:mat-=185;pst-=KV[31-i]
  return mat+mat*(24-n)//16+pst
-N=0;BUD=15000;TT={}
+N=0;LIM=15000;TT={}
 class TO(Exception):pass
 def order(b,ms,tm):
  def sc(m):
@@ -75,7 +75,7 @@ def order(b,ms,tm):
  return sorted(ms,key=sc)
 def qs(b,s,al,be,ply):
  global N;N+=1
- if N>BUD:raise TO
+ if N>LIM:raise TO
  ms=caps(b,s)
  if not ms or ply>40:
   e=ev(b);return e if s=='b'else-e
@@ -88,7 +88,7 @@ def qs(b,s,al,be,ply):
  return best
 def sr(b,s,depth,al,be,ply):
  global N;N+=1
- if N>BUD:raise TO
+ if N>LIM:raise TO
  if depth<=0:return qs(b,s,al,be,ply)
  key=''.join(b)+s;ent=TT.get(key);tm=None
  if ent:
@@ -126,7 +126,7 @@ def pick(pos,legal):
     if v>bs:bs=v;cur=m
     if v>al:al=v
    bm=cur
-   if N>BUD:break
+   if N>LIM:break
  except TO:pass
  return''.join(NM[x]for x in bm)
 def post(path,obj):
