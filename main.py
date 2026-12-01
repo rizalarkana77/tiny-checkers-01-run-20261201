@@ -1,3 +1,4 @@
+# Tiny checkers engine - make.fun entry
 import os,json,urllib.request as R
 U=os.environ.get('MAKEFUN_ENV_URL','').rstrip('/')
 FR=[];ST=[];JU=[]
